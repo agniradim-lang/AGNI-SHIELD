@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}অর্ডার যোগ · AGNI SHIELD{% endblock %}
+{% block content %}
+<h1>অর্ডারের ফলাফল যোগ করুন</h1>
+<form method="post" class="panel narrow">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <label>কাস্টমারের মোবাইল নাম্বার
+    <input name="phone" inputmode="tel" placeholder="01XXXXXXXXX" required autofocus>
+  </label>
+  <label>অর্ডারের ফলাফল
+    <select name="status" required>
+      {% for k, v in STATUS.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>নোট (ঐচ্ছিক)
+    <input name="note" maxlength="200" placeholder="যেমন: ফোন ধরেনি, ডেলিভারির সময় ফেরত দিয়েছে">
+  </label>
+  <button class="btn">অর্ডার সংরক্ষণ করুন</button>
+</form>
+{% endblock %}

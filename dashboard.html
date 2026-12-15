@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}ড্যাশবোর্ড · AGNI SHIELD{% endblock %}
+{% block content %}
+<h1>{{ user.shop_name }}</h1>
+<div class="stats">
+  <div><b>{{ total }}</b><span>মোট অর্ডার রেকর্ড</span></div>
+  <div><b>{{ ok }}</b><span>ডেলিভারি সফল</span></div>
+  <div><b>{{ bad }}</b><span>ক্যানসেল, রিটার্ন বা ভুয়া</span></div>
+</div>
+<div class="row">
+  <h2>সাম্প্রতিক অর্ডার</h2>
+  <a class="btn" href="{{ url_for('add_order') }}">অর্ডার যোগ করুন</a>
+</div>
+{% if orders %}
+<div class="scroll">
+  <table>
+    <tr><th>কাস্টমারের নাম্বার</th><th>তারিখ</th><th>ফলাফল</th><th>নোট</th></tr>
+    {% for o in orders %}
+    <tr>
+      <td class="num">{{ o.customer_phone }}</td>
+      <td class="num">{{ o.created_at[:10] }}</td>
+      <td>
+        <form method="post" action="{{ url_for('update_status', oid=o.id) }}" class="inline">
+          <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+          <select name="status" aria-label="অর্ডারের ফলাফল">
+            {% for k, v in STATUS.items() %}<option value="{{ k }}" {{ 'selected' if k == o.status }}>{{ v }}</option>{% endfor %}
+          </select>
+          <button class="btn small ghost">সংরক্ষণ</button>
+        </form>
+      </td>
+      <td>{{ o.note or '' }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% else %}
+<p class="empty">এখনো কোনো অর্ডার যোগ করা হয়নি। প্রতিটি অর্ডারের ফলাফল যোগ করলে আপনার আর অন্য সেলারদের জন্য কাস্টমার যাচাই আরও নির্ভুল হবে।</p>
+{% endif %}
+{% endblock %}

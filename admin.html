@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}অ্যাডমিন · AGNI SHIELD{% endblock %}
+{% block content %}
+<h1>অ্যাডমিন প্যানেল</h1>
+<div class="stats">
+  <div><b>{{ stats.sellers }}</b><span>মোট সেলার</span></div>
+  <div><b>{{ stats.pending }}</b><span>অনুমোদনের অপেক্ষায়</span></div>
+  <div><b>{{ stats.orders }}</b><span>মোট অর্ডার রেকর্ড</span></div>
+  <div><b>{{ stats.searches }}</b><span>আজকের সার্চ</span></div>
+</div>
+<h2 class="spaced">সেলার তালিকা</h2>
+{% if sellers %}
+<div class="scroll">
+  <table>
+    <tr><th>দোকান</th><th>মোবাইল</th><th>অর্ডার</th><th>অবস্থা</th><th></th></tr>
+    {% for s in sellers %}
+    <tr>
+      <td>{{ s.shop_name }}</td>
+      <td class="num">{{ s.phone }}</td>
+      <td class="num">{{ s.order_count }}</td>
+      <td><span class="tag {{ s.status }}">{{ {'pending': 'অপেক্ষায়', 'active': 'সচল', 'blocked': 'বন্ধ'}[s.status] }}</span></td>
+      <td>
+        <form method="post" class="inline" action="{{ url_for('admin_seller', sid=s.id, action=('approve' if s.status == 'pending' else 'unblock' if s.status == 'blocked' else 'block')) }}">
+          <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+          {% if s.status == 'pending' %}<button class="btn small">অনুমোদন দিন</button>
+          {% elif s.status == 'blocked' %}<button class="btn small ghost">চালু করুন</button>
+          {% else %}<button class="btn small danger">বন্ধ করুন</button>{% endif %}
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% else %}
+<p class="empty">এখনো কোনো সেলার অ্যাকাউন্ট খোলেনি।</p>
+{% endif %}
+{% endblock %}

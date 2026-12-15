@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}কাস্টমার যাচাই · AGNI SHIELD{% endblock %}
+{% block content %}
+<h1>কাস্টমার যাচাই</h1>
+<form method="get" class="searchbar">
+  <input name="q" value="{{ q }}" inputmode="tel" placeholder="01XXXXXXXXX" aria-label="কাস্টমারের মোবাইল নাম্বার" required autofocus>
+  <button class="btn">যাচাই করুন</button>
+</form>
+
+{% if result %}
+<section class="result {{ result.level }}">
+  <div class="verdict">
+    <div class="big">{% if result.rate is not none %}{{ result.rate }}%{% else %}—{% endif %}</div>
+    <div>সফল ডেলিভারির হার</div>
+  </div>
+  <div class="detail">
+    <p class="phone">{{ result.phone }}</p>
+    <p class="msg">
+      {% if result.level == 'none' %}এই নাম্বারের কোনো রেকর্ড নেই। নতুন কাস্টমার, তাই সাধারণ সতর্কতায় অর্ডার নিন।
+      {% elif result.level == 'few' %}রেকর্ড মাত্র {{ result.total }}টি, তাই শুধু হার দেখে সিদ্ধান্ত নেবেন না।
+      {% elif result.level == 'safe' %}এই কাস্টমারের ডেলিভারি রেকর্ড ভালো।
+      {% elif result.level == 'warn' %}মাঝারি ঝুঁকি। পাঠানোর আগে ফোনে অর্ডার নিশ্চিত করুন।
+      {% else %}উচ্চ ঝুঁকি। অগ্রিম নিন, নইলে ফোনে নিশ্চিত না হয়ে পাঠাবেন না।{% endif %}
+    </p>
+    {% if result.parts %}
+    <div class="bar" role="img" aria-label="অর্ডারের ফলাফলের অনুপাত">
+      {% for s, c, pct in result.parts %}<span class="c-{{ s }}" style="width: {{ pct }}%"></span>{% endfor %}
+    </div>
+    <ul class="legend">
+      {% for s, label in STATUS.items() %}
+      <li><i class="c-{{ s }}"></i>{{ label }}: <b>{{ result.counts[s] }}</b></li>
+      {% endfor %}
+    </ul>
+    <p class="foot">মোট {{ result.total }}টি অর্ডার, {{ result.sellers }}জন সেলারের রেকর্ড থেকে। এটি সহায়ক তথ্য, চূড়ান্ত সিদ্ধান্ত আপনার।</p>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

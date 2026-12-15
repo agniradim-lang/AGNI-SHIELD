@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}অ্যাকাউন্ট খুলুন · AGNI SHIELD{% endblock %}
+{% block content %}
+<section class="auth">
+  <h1>সেলার অ্যাকাউন্ট খুলুন</h1>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>দোকান বা পেজের নাম
+      <input name="shop_name" maxlength="80" required autofocus>
+    </label>
+    <label>মোবাইল নাম্বার
+      <input name="phone" inputmode="tel" autocomplete="username" placeholder="01XXXXXXXXX" required>
+    </label>
+    <label>পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)
+      <input name="password" type="password" minlength="8" autocomplete="new-password" required>
+    </label>
+    <button class="btn">অ্যাকাউন্ট খুলুন</button>
+  </form>
+  <p class="alt">অ্যাডমিন অনুমোদন দিলে আপনি লগইন করতে পারবেন। <a href="{{ url_for('login') }}">লগইন পেজে ফিরুন</a></p>
+</section>
+{% endblock %}

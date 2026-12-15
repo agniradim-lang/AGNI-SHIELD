@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}লগইন · AGNI SHIELD{% endblock %}
+{% block content %}
+<section class="auth">
+  <h1>লগইন করুন</h1>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>মোবাইল নাম্বার
+      <input name="phone" inputmode="tel" autocomplete="username" placeholder="01XXXXXXXXX" required autofocus>
+    </label>
+    <label>পাসওয়ার্ড
+      <input name="password" type="password" autocomplete="current-password" required>
+    </label>
+    <button class="btn">লগইন</button>
+  </form>
+  <p class="alt">নতুন সেলার? <a href="{{ url_for('register') }}">অ্যাকাউন্ট খুলুন</a></p>
+</section>
+{% endblock %}
